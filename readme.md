@@ -54,9 +54,9 @@ The official plugin `.zip` package includes all executables together in the same
       grafana/grafana-oss:latest-ubuntu
   ```
 
-   ```bash
+  ```bash
       docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
-   ```
+  ```
 
 You should see `msg="Plugin registered" pluginId=motherduck-duckdb-datasource` with no `fork/exec` errors.
 
