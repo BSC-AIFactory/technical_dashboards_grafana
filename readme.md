@@ -25,47 +25,38 @@ Because `motherduck-duckdb-datasource` is a community plugin hosted on GitHub (n
 
 1. **Download and extract the plugin for your architecture:**
 
-   Ir a : https://github.com/motherduckdb/grafana-duckdb-datasource
+   Go to the [motherduckdb/grafana-duckdb-datasource repository](https://github.com/motherduckdb/grafana-duckdb-datasource) and download the release archive (e.g., `motherduck-duckdb-datasource-0.4.1.zip` from the [v0.4.1 release page](https://github.com/motherduckdb/grafana-duckdb-datasource/releases#release-v0.4.1) under **Assets**). Extract it into a local `./plugins` directory.
 
-**Downloaded file:** `motherduck-duckdb-datasource-0.4.1.zip` (from https://github.com/motherduckdb/grafana-duckdb-datasource/releases#release-v0.4.1, under **"Assets"**).
-
-The official plugin `.zip` package includes all executables together in the same folder to support all platforms, so you don't need to delete the ones you don't use:
-
-- `gpx_duckdb_datasource_windows_amd64.exe` → For installing Grafana natively on Windows (Intel/AMD).
-
-- `gpx_duckdb_datasource_darwin_amd64` → For installing Grafana natively on macOS (Intel).
-
-- `gpx_duckdb_datasource_darwin_arm64` → For installing Grafana natively on macOS (Apple Silicon M1/M2/M3/M4).
-
-- `gpx_duckdb_datasource_linux_amd64` → For Linux or Docker on amd64 architecture (or when using `--platform linux/amd64` on your Mac/ARM).
-
-- `gpx_duckdb_datasource_linux_arm64` → For Linux or Docker running natively on arm64 architecture.<<>>
-
+   The official plugin `.zip` package includes executables for all platforms in the same folder, so you do not need to delete the ones you do not use:
+   * `gpx_duckdb_datasource_windows_amd64.exe` — Windows (Intel/AMD)
+   * `gpx_duckdb_datasource_darwin_amd64` — macOS (Intel)
+   * `gpx_duckdb_datasource_darwin_arm64` — macOS (Apple Silicon M1/M2/M3/M4)
+   * `gpx_duckdb_datasource_linux_amd64` — Linux or Docker on `amd64` architecture (or when using `--platform linux/amd64` on Apple Silicon)
+   * `gpx_duckdb_datasource_linux_arm64` — Linux or Docker running natively on `arm64` architecture
 
 2. **Start the Grafana container** mounting both `./plugins` and your `./data` directory (using `$(pwd)` so Docker receives absolute paths):
 
    ```bash
-      docker run -d \
-      -p 3000:3000 \
-      --name=grafana-duckdb \
-      -e "GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=motherduck-duckdb-datasource" \
-      -v "$(pwd)/plugins:/var/lib/grafana/plugins" \
-      -v "$(pwd)/data:/data" \
-      grafana/grafana-oss:latest-ubuntu
-  ```
-     ```bash
-      docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
-  ```
+   docker run -d \
+     -p 3000:3000 \
+     --name=grafana-duckdb \
+     -e "GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=motherduck-duckdb-datasource" \
+     -v "$(pwd)/plugins:/var/lib/grafana/plugins" \
+     -v "$(pwd)/data:/data" \
+     grafana/grafana-oss:latest-ubuntu
+   ```
 
-You should see `msg="Plugin registered" pluginId=motherduck-duckdb-datasource` with no `fork/exec` errors.
+   Verify that the plugin loaded properly:
 
-It should be possible to establish a connection to DuckDB through the web interface, as shown in the following image.
+   ```bash
+   docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
+   ```
 
- ![](./img/01_duckDB_plugin.png)
+   You should see `msg="Plugin registered" pluginId=motherduck-duckdb-datasource` with no `fork/exec` errors. Once running, the DuckDB plugin will be available in the Grafana web interface:
 
+   ![DuckDB Plugin Installed](./img/01_duckDB_plugin.png)
 
-
-> **Note:** Make sure you run this command from the project root directory containing your `data/` folder (with `llm_observability.duckdb` inside), or replace `$(pwd)/data` with the absolute path to your data directory.
+   > **Note:** Make sure you run this command from the project root directory containing your `data/` folder (with `llm_observability.duckdb` inside), or replace `$(pwd)/data` with the absolute path to your data directory.
 
 ### Option B: Local Installation (Linux / macOS)
 
@@ -97,30 +88,27 @@ It should be possible to establish a connection to DuckDB through the web interf
    * *(Optional)* Check the **Read-only** box to prevent concurrent write locks if other processes are accessing the file.
 5. Click **Save & test** and confirm that the green `Database Connection OK` message appears.
 
- ![](./img/03_duckDB_DataSouce.png)
+   ![DuckDB Data Source Configuration](./img/03_duckDB_DataSouce.png)
 
-
- ![](./img/04_duckDB_Datasource.png)
+   ![DuckDB Connection Test OK](./img/04_duckDB_Datasource.png)
 
 6. Verify in the **Explore** tab (left-hand sidebar) that you can query both the table and the view by running:
 
-```sql
-SELECT * FROM main.llm_logs LIMIT 10;
-```
+   ```sql
+   SELECT * FROM main.llm_logs LIMIT 10;
+   ```
 
-```sql
-SELECT * FROM main.llm_logs_by_tag LIMIT 10;
-```
+   ```sql
+   SELECT * FROM main.llm_logs_by_tag LIMIT 10;
+   ```
 
- ![](./img/05_duckDB_explore.png)
-
+   ![DuckDB Explore Query Results](./img/05_duckDB_explore.png)
 
 ## 4. Create the Dashboard and Visualizations
 
 1. In the left-hand sidebar menu, go to **Dashboards**.
 2. Click **New > New dashboard**.
 3. For each of the following charts, click **+ Add visualization** (or **Add > Visualization** in the top bar), select **DuckDB** as the data source, and switch the query editor to **Code** (SQL) mode.
-
 
 ### 4.1. Area Chart: Daily Token Usage by Model
 
@@ -146,10 +134,7 @@ SELECT * FROM main.llm_logs_by_tag LIMIT 10;
      * **Stack series:** `Normal`
 4. Click **Apply** to return to the dashboard.
 
-
- ![](./img/06_Panel_1.png)
-
-
+   ![Daily Token Usage Panel](./img/06_Panel_1.png)
 
 ### 4.2. Bar Chart: Performance by Model
 
@@ -170,11 +155,10 @@ SELECT * FROM main.llm_logs_by_tag LIMIT 10;
    * **Title:** `Performance by Model`
    * Under **Bar chart options**:
      * **X Axis:** `model_name`
-     * **Stacking:** `Off` (to display side-by-side grouped bars).
+     * **Stacking:** `Off` (to display side-by-side grouped bars)
 4. Click **Apply**.
 
-
- ![](./img/07_Panel_2.png)
+   ![Performance by Model Panel](./img/07_Panel_2.png)
 
 ### 4.3. Bubble / Scatter Chart: Latency vs. Completion Tokens
 
@@ -204,9 +188,7 @@ Grafana provides the **XY Chart** panel to represent relationships between multi
    * **Point size:** Select the `prompt_tokens` field and set **Max point size** to `25` or `30`.
 4. Click **Apply**.
 
-
- ![](./img/08_Panel_3.png)
-
+   ![Response Latency vs Completion Tokens Panel](./img/08_Panel_3.png)
 
 ### 4.4. Stacked Bar Chart: Daily Token Usage by Tag
 
@@ -222,7 +204,7 @@ Grafana provides the **XY Chart** panel to represent relationships between multi
    ORDER BY 1 ASC;
    ```
 
-   *(Note: If the column in your view is named `tag_list`, replace `tag` with `tag_list`).*
+   *(Note: If the column in your view is named `tag_list`, replace `tag` with `tag_list`.)*
 
 2. **Visualization Type:** Select **Time series** (or **Bar chart**).
 3. **Configuration & Styling:**
@@ -234,9 +216,7 @@ Grafana provides the **XY Chart** panel to represent relationships between multi
      * **Label:** `Total Tokens`
 4. Click **Apply**.
 
-
- ![](./img/08_Panel_3.png)
-
+   ![Daily Token Usage by Tag Panel](./img/08_Panel_3.png)
 
 ### 4.5. Bonus Panel (Table): Model Results & Throughput Summary
 
@@ -266,8 +246,7 @@ This **Table** panel aggregates overall results per model—including generation
    * Add the property **Cell options > Cell type** and select `Bar gauge` (this adds horizontal progress bars inside numeric cells, equivalent to *Show Cell Bars* in Superset).
 4. Click **Apply**.
 
- ![](./img/08_Panel_3.png)
-
+   ![Model Results Summary Panel](./img/08_Panel_3.png)
 
 ## 5. Add Interactive Filters (Variables) and Save
 
