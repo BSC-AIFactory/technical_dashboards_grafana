@@ -53,8 +53,7 @@ The official plugin `.zip` package includes all executables together in the same
       -v "$(pwd)/data:/data" \
       grafana/grafana-oss:latest-ubuntu
   ```
-
-  ```bash
+     ```bash
       docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
   ```
 
