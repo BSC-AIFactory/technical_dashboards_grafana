@@ -216,7 +216,7 @@ Grafana provides the **XY Chart** panel to represent relationships between multi
      * **Label:** `Total Tokens`
 4. Click **Apply**.
 
-   ![Daily Token Usage by Tag Panel](./img/08_Panel_3.png)
+   ![Daily Token Usage by Tag Panel](./img/09_panel_4.png)
 
 ### 4.5. Bonus Panel (Table): Model Results & Throughput Summary
 
@@ -246,7 +246,7 @@ This **Table** panel aggregates overall results per model—including generation
    * Add the property **Cell options > Cell type** and select `Bar gauge` (this adds horizontal progress bars inside numeric cells, equivalent to *Show Cell Bars* in Superset).
 4. Click **Apply**.
 
-   ![Model Results Summary Panel](./img/08_Panel_3.png)
+   ![Model Results Summary Panel](./img/10_panel_5.png)
 
 ## 5. Add Interactive Filters (Variables) and Save
 
