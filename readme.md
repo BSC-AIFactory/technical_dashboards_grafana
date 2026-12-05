@@ -45,18 +45,18 @@ The official plugin `.zip` package includes all executables together in the same
 2. **Start the Grafana container** mounting both `./plugins` and your `./data` directory (using `$(pwd)` so Docker receives absolute paths):
 
    ```bash
-  docker run -d \
-  -p 3000:3000 \
-  --name=grafana-duckdb \
-  -e "GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=motherduck-duckdb-datasource" \
-  -v "$(pwd)/plugins:/var/lib/grafana/plugins" \
-  -v "$(pwd)/data:/data" \
-  grafana/grafana-oss:latest-ubuntu
+      docker run -d \
+      -p 3000:3000 \
+      --name=grafana-duckdb \
+      -e "GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=motherduck-duckdb-datasource" \
+      -v "$(pwd)/plugins:/var/lib/grafana/plugins" \
+      -v "$(pwd)/data:/data" \
+      grafana/grafana-oss:latest-ubuntu
   ```
 
-```bash
-docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
-```
+   ```bash
+      docker logs grafana-duckdb 2>&1 | grep -iE "duckdb|Plugin registered"
+   ```
 
 You should see `msg="Plugin registered" pluginId=motherduck-duckdb-datasource` with no `fork/exec` errors.
 
