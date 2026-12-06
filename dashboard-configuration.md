@@ -115,12 +115,14 @@ Grafana provides the **XY Chart** panel to represent relationships between multi
 
    ```sql
    SELECT
-       DATE_TRUNC('day', CAST(date AS TIMESTAMP)) AS time,
-       tag,
-       SUM(total_tokens) AS "Total Tokens"
-   FROM main.llm_logs_by_tag
-   GROUP BY 1, 2
-   ORDER BY 1 ASC;
+    DATE_TRUNC('day', CAST(date AS TIMESTAMP)) AS time,
+    tag,
+    SUM(total_tokens) AS "Total Tokens"
+      FROM main.llm_logs_by_tag
+      WHERE CAST(date AS TIMESTAMP) >= TIMESTAMP '2026-09-01 00:00:00'
+      AND CAST(date AS TIMESTAMP) <  TIMESTAMP '2026-10-01 00:00:00'
+      GROUP BY 1, 2
+      ORDER BY 1 ASC;
    ```
 
    *(Note: If the column in your view is named `tag_list`, replace `tag` with `tag_list`.)*
